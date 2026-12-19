@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061018">
+  <title>像素圣诞 · 互动故事书</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff9dcc' d='M32 3l5.2 22.1L60 32l-22.8 6.9L32 61l-5.2-22.1L4 32l22.8-6.9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./refined.css">
+  <link rel="stylesheet" href="./storybook.css">
+</head>
+<body data-mode="snow">
+  <canvas id="scene" aria-label="可旋转、可切换效果的粒子圣诞树"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand" aria-label="极光圣诞">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" role="presentation">
+          <path d="M20 3l3.2 13.8L37 20l-13.8 3.2L20 37l-3.2-13.8L3 20l13.8-3.2L20 3Z"/>
+          <circle cx="20" cy="20" r="3.2"/>
+        </svg>
+      </span>
+      <span>
+        <strong>PIXEL NOËL</strong>
+        <small>Interactive Storybook</small>
+      </span>
+    </div>
+
+    <nav class="mode-switcher" aria-label="视觉效果">
+      <button class="mode-button" type="button" data-mode="aurora" aria-pressed="false">
+        <span class="mode-dot"></span>星尘
+      </button>
+      <button class="mode-button" type="button" data-mode="fireworks" aria-pressed="false">
+        <span class="mode-dot"></span>烟花
+      </button>
+      <button class="mode-button is-active" type="button" data-mode="snow" aria-pressed="true">
+        <span class="mode-dot"></span>雪夜
+      </button>
+      <button class="mode-button" type="button" data-mode="memory" aria-pressed="false">
+        <span class="mode-dot"></span>回忆
+      </button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-button book-again-button" id="bookAgainButton" type="button" aria-label="重新翻开故事书" title="重新翻开">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5.5c3.1-.8 5.7.1 8 2.1v11c-2.3-2-4.9-2.9-8-2.1Zm16 0c-3.1-.8-5.7.1-8 2.1v11c2.3-2 4.9-2.9 8-2.1Z"/>
+        </svg>
+      </button>
+      <button class="icon-button" id="fullscreenButton" type="button" aria-label="全屏" title="全屏">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5"/>
+        </svg>
+      </button>
+      <button class="save-button" id="saveButton" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/>
+        </svg>
+        <span>保存明信片</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="hero-copy" aria-labelledby="mainTitle">
+      <div class="date-row">
+        <span class="date-line"></span>
+        <span id="dateLabel">25 · DEC · 2026</span>
+      </div>
+      <p class="greeting">TO <span id="greetingName">平安喜乐</span></p>
+      <h1 id="mainTitle">Merry<br><em>Christmas</em></h1>
+      <p class="wish" id="wishText">愿平安喜乐的每个愿望，都有星光回应。</p>
+      <div class="scene-label">
+        <span class="live-dot"></span>
+        <span id="sceneLabel">01 / 极光星河</span>
+        <span class="scene-divider"></span>
+        <span id="countdownLabel">距离圣诞还有 27 天</span>
+      </div>
+    </section>
+
+    <button class="photo-ornament" id="photoButton" type="button" aria-label="打开回忆相册">
+      <span class="ornament-step" aria-hidden="true"></span>
+      <span class="ornament-string" aria-hidden="true"></span>
+      <span class="ornament-cluster" aria-hidden="true">
+        <span class="ornament-ghost ornament-ghost--one"></span>
+        <span class="ornament-ghost ornament-ghost--two"></span>
+        <span class="ornament-shell">
+          <span class="ornament-inner">
+            <span class="photo-placeholder" id="photoPlaceholder">
+              <svg viewBox="0 0 120 150" role="presentation">
+                <defs>
+                  <linearGradient id="placeholderSky" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#0e2737"/>
+                    <stop offset=".55" stop-color="#31566a"/>
+                    <stop offset="1" stop-color="#d9b88a"/>
+                  </linearGradient>
+                  <radialGradient id="placeholderMoon">
+                    <stop offset="0" stop-color="#fff9dc"/>
+                    <stop offset=".62" stop-color="#d9f4ff"/>
+                    <stop offset="1" stop-color="#87c8e8" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="placeholderSnow" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#eaf8ff" stop-opacity=".82"/>
+                    <stop offset="1" stop-color="#7ea8bb" stop-opacity=".3"/>
+                  </linearGradient>
+                </defs>
+                <rect width="120" height="150" fill="url(#placeholderSky)"/>
+                <circle cx="82" cy="38" r="25" fill="url(#placeholderMoon)"/>
+                <path d="M0 104 25 78l23 18 23-31 49 38v47H0Z" fill="#071d2b" opacity=".9"/>
+                <path d="M0 117c22-12 42 10 64-1s36-12 56 2v32H0Z" fill="url(#placeholderSnow)"/>
+                <path d="M42 25v11M36.5 30.5h11M100 73v8M96 77h8" stroke="#fff" stroke-linecap="round" opacity=".82"/>
+              </svg>
+            </span>
+            <img id="photoPreview" alt="你导入的照片">
+            <span class="photo-shine"></span>
+          </span>
+        </span>
+        <span class="ornament-seal">✦</span>
+      </span>
+      <span class="photo-caption" id="photoCaption">把回忆挂上树</span>
+      <span class="photo-subcaption">点击打开完整相册</span>
+    </button>
+
+    <aside class="personalizer" aria-label="个性设置">
+      <span class="tag-pin" aria-hidden="true"></span>
+      <div class="personalizer-heading">
+        <span class="control-kicker">MAKE IT YOURS · 本地处理</span>
+      </div>
+      <label class="name-field">
+        <span>写给谁</span>
+        <span class="input-wrap">
+          <input id="nameInput" type="text" maxlength="20" value="平安喜乐" autocomplete="off" placeholder="输入名字">
+          <button id="clearNameButton" type="button" aria-label="清空名字">×</button>
+        </span>
+      </label>
+      <div class="personalizer-actions">
+        <button class="upload-button" id="galleryButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 4h11l3 3v13H5Zm3 0v5h8v8h-8Zm2 10h4"/>
+          </svg>
+          <span>打开完整相册</span>
+          <span class="album-badge" id="albumBadge" aria-hidden="true">0</span>
+        </button>
+      </div>
+      <p class="privacy-note">最多 8 张照片 · 保存在本机浏览器 · 不上传服务器</p>
+    </aside>
+
+    <div class="tree-instruction" aria-hidden="true">
+      <span class="instruction-ring">
+        <span></span>
+      </span>
+      <span>点击画面，星光爆开</span>
+    </div>
+
+    <footer class="bottom-bar">
+      <span>拖动旋转 · 滚轮缩放 · 点击爆开</span>
+      <span class="footer-signature">A LITTLE LIGHT FOR YOU</span>
+      <span id="modeIndex">01 — 04</span>
+    </footer>
+  </main>
+
+  <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+
+  <div class="album-overlay" id="albumOverlay" hidden>
+    <section class="album-panel" role="dialog" aria-modal="true" aria-labelledby="albumTitle">
+      <header class="album-header">
+        <div>
+          <span class="control-kicker">MEMORY ALBUM</span>
+          <h2 id="albumTitle">回忆相册</h2>
+        </div>
+        <span class="album-count" id="albumCount">0 / 8</span>
+        <button class="panel-close" id="closeAlbumButton" type="button" aria-label="关闭相册">×</button>
+      </header>
+      <div class="album-grid" id="albumGrid"></div>
+      <footer class="album-footer">
+        <p>支持 JPG / PNG / WEBP。照片保存在本机浏览器，画布与相册共用同一份回忆。</p>
+        <button class="album-add-main" id="addPhotosButton" type="button">＋ 添加照片</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="photo-spotlight" id="photoSpotlight" hidden>
+    <button class="spotlight-backdrop" id="spotlightBackdrop" type="button" aria-label="关闭照片"></button>
+    <section class="spotlight-stage" role="dialog" aria-modal="true" aria-label="回忆照片">
+      <header class="spotlight-header">
+        <div>
+          <span class="control-kicker">MEMORY CONSTELLATION</span>
+          <strong>一路走来的光</strong>
+        </div>
+        <span class="spotlight-counter" id="spotlightIndex">01 / 01</span>
+        <button class="panel-close spotlight-close" id="closeSpotlightButton" type="button" aria-label="关闭照片">×</button>
+      </header>
+      <div class="spotlight-viewport">
+        <button class="spotlight-nav spotlight-nav--prev" id="spotlightPrev" type="button" aria-label="上一张照片">←</button>
+        <figure class="spotlight-card">
+          <img id="spotlightImage" alt="弹出的回忆照片">
+          <figcaption>
+            <span>OUR MEMORY</span>
+            <strong id="spotlightCaption">TO · 平安喜乐</strong>
+          </figcaption>
+        </figure>
+        <button class="spotlight-nav spotlight-nav--next" id="spotlightNext" type="button" aria-label="下一张照片">→</button>
+      </div>
+      <div class="spotlight-filmstrip" id="spotlightFilmstrip" aria-label="照片缩略图"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="mode-flash" aria-hidden="true"></div>
+
+  <div class="storybook-overlay" id="storybookOverlay">
+    <div class="storybook-lights" aria-hidden="true"></div>
+    <div class="storybook-stage" aria-label="翻开圣诞故事书">
+      <div class="book-shadow" aria-hidden="true"></div>
+      <div class="book-pages">
+        <section class="book-page book-page--left" aria-hidden="true">
+          <span class="book-page-kicker">TO</span>
+          <strong id="bookRecipient">平安喜乐</strong>
+          <span class="book-page-rule"></span>
+          <p>愿这一页的雪，落在你身边；愿这一树的光，回应你的每一个愿望。</p>
+        </section>
+        <section class="book-page book-page--right" aria-hidden="true">
+          <span class="book-page-pixel-star">✦</span>
+          <span>A LITTLE STORY</span>
+          <strong>FOR YOU</strong>
+        </section>
+      </div>
+      <button class="book-cover" id="bookCoverButton" type="button" aria-label="翻开圣诞故事书">
+        <span class="book-spine" aria-hidden="true"></span>
+        <span class="book-cover-frame">
+          <span class="book-kicker">A PIXEL CHRISTMAS STORY</span>
+          <span class="book-cameo" aria-hidden="true">
+            <svg viewBox="0 0 220 150" role="presentation" shape-rendering="crispEdges">
+              <rect width="220" height="150" fill="#07090c"/>
+              <g fill="#f7f7ef">
+                <rect x="13" y="13" width="4" height="4"/>
+                <rect x="36" y="27" width="3" height="3"/>
+                <rect x="63" y="12" width="5" height="5"/>
+                <rect x="91" y="30" width="3" height="3"/>
+                <rect x="121" y="15" width="4" height="4"/>
+                <rect x="151" y="25" width="3" height="3"/>
+                <rect x="182" y="12" width="5" height="5"/>
+                <rect x="205" y="34" width="3" height="3"/>
+                <rect x="24" y="52" width="4" height="4"/>
+                <rect x="73" y="57" width="3" height="3"/>
+                <rect x="143" y="50" width="5" height="5"/>
+                <rect x="192" y="58" width="3" height="3"/>
+              </g>
+              <g fill="#171b20" stroke="#f5eee0" stroke-width="1">
+                <circle cx="57" cy="73" r="9"/>
+                <circle cx="104" cy="47" r="6"/>
+                <circle cx="162" cy="68" r="11"/>
+              </g>
+              <path d="M0 106c22-9 41 7 63-2s42-4 62 2 54-10 95 3v41H0Z" fill="#b9686a"/>
+              <path d="M0 118c28-6 49 4 74-1s43 5 66 1 48-7 80 2v30H0Z" fill="#cc7c7b"/>
+              <g>
+                <rect x="101" y="83" width="19" height="26" fill="#1f5d45"/>
+                <rect x="94" y="95" width="33" height="17" fill="#247253"/>
+                <rect x="87" y="106" width="47" height="21" fill="#1a5a43"/>
+                <rect x="79" y="120" width="63" height="19" fill="#164d3a"/>
+                <rect x="108" y="78" width="5" height="7" fill="#f5d26e"/>
+                <rect x="103" y="99" width="4" height="4" fill="#ff6667"/>
+                <rect x="118" y="111" width="4" height="4" fill="#51e0c0"/>
+                <rect x="89" y="121" width="4" height="4" fill="#ffe36e"/>
+              </g>
+              <g stroke="#f5eee0" stroke-width="1">
+                <rect x="37" y="118" width="19" height="17" fill="#d5a842"/>
+                <rect x="37" y="118" width="7" height="17" fill="#295cc7"/>
+                <rect x="51" y="118" width="5" height="17" fill="#295cc7"/>
+                <rect x="64" y="124" width="18" height="16" fill="#c34d53"/>
+                <rect x="64" y="124" width="6" height="16" fill="#f2e4c8"/>
+                <rect x="76" y="124" width="6" height="16" fill="#f2e4c8"/>
+                <rect x="145" y="122" width="20" height="18" fill="#344f8b"/>
+                <rect x="145" y="122" width="7" height="18" fill="#d9a33e"/>
+                <rect x="158" y="122" width="7" height="18" fill="#d9a33e"/>
+                <rect x="170" y="118" width="16" height="20" fill="#b84b50"/>
+                <rect x="170" y="118" width="16" height="6" fill="#e2d7c4"/>
+              </g>
+              <g fill="#fff" stroke="#11151b" stroke-width="1">
+                <circle cx="31" cy="95" r="6"/>
+                <circle cx="187" cy="100" r="5"/>
+                <circle cx="72" cy="87" r="4"/>
+                <circle cx="152" cy="92" r="6"/>
+              </g>
+            </svg>
+          </span>
+          <span class="book-title">Merry<br><em>Christmas</em></span>
+          <span class="book-subtitle">极光圣诞 · 翻开这一页</span>
+          <span class="book-open-hint">点击翻开</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
