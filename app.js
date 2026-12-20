@@ -1,7 +1,8 @@
 (() => {
   "use strict";
 
-  if (/MicroMessenger/i.test(navigator.userAgent)) {
+  const isWechatBrowser = /MicroMessenger/i.test(navigator.userAgent);
+  if (isWechatBrowser) {
     document.documentElement.classList.add("is-wechat");
   }
 
@@ -68,8 +69,8 @@
   }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const BOOK_COVER_MS = reducedMotion ? 80 : 1500;
-  const BOOK_TURN_MS = reducedMotion ? 80 : 1250;
+  const BOOK_COVER_MS = reducedMotion ? 80 : isWechatBrowser ? 900 : 1500;
+  const BOOK_TURN_MS = reducedMotion ? 80 : isWechatBrowser ? 680 : 1250;
   const BOOK_LEAVE_MS = reducedMotion ? 80 : 620;
   const TAU = Math.PI * 2;
   const TREE_H = 430;
