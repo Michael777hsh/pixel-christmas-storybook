@@ -2594,6 +2594,66 @@ body.is-bursting .photo-ornament {
   }
 }
 
+/* The burst photo is a direct DOM copy of the imported original, not a
+   rasterized sample from the low-resolution scene canvas. */
+.burst-original-photo {
+  position: absolute;
+  z-index: 18;
+  top: var(--burst-photo-y, 48%);
+  left: var(--burst-photo-x, 61%);
+  max-width: min(56vw, 680px);
+  max-height: 66vh;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid rgba(255, 238, 197, 0.82);
+  border-radius: 8px;
+  background: rgba(49, 18, 23, 0.94);
+  box-shadow:
+    8px 9px 0 rgba(24, 8, 12, 0.68),
+    0 30px 100px rgba(0, 0, 0, 0.66),
+    0 0 74px rgba(255, 218, 150, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -48%) scale(0.46) rotate(-4deg);
+  transition:
+    opacity 360ms ease,
+    transform 560ms cubic-bezier(0.16, 0.82, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+.burst-original-photo.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) rotate(0);
+}
+
+.burst-original-photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(52vw, 656px);
+  max-height: 63vh;
+  border-radius: 3px;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 720px) {
+  .burst-original-photo {
+    max-width: calc(100vw - 38px);
+    max-height: 58vh;
+    padding: 6px;
+    border-radius: 6px;
+  }
+
+  .burst-original-photo img {
+    max-width: calc(100vw - 52px);
+    max-height: 55vh;
+  }
+}
+
 </style>
   <style>
 :root {
@@ -5020,6 +5080,10 @@ body[data-mode="memory"] .vignette {
       <span>点击画面，星光爆开</span>
     </div>
 
+    <figure class="burst-original-photo" id="burstOriginalPhoto" hidden aria-live="polite">
+      <img id="burstOriginalImage" alt="原图照片">
+    </figure>
+
     <footer class="bottom-bar">
       <span>拖动旋转 · 滚轮缩放 · 点击爆开</span>
       <span class="footer-signature">A LITTLE LIGHT FOR YOU</span>
@@ -5518,6 +5582,8 @@ body[data-mode="memory"] .vignette {
   const spotlightNext = document.getElementById("spotlightNext");
   const spotlightBackdrop = document.getElementById("spotlightBackdrop");
   const closeSpotlightButton = document.getElementById("closeSpotlightButton");
+  const burstOriginalPhoto = document.getElementById("burstOriginalPhoto");
+  const burstOriginalImage = document.getElementById("burstOriginalImage");
   const storybookOverlay = document.getElementById("storybookOverlay");
   const bookCoverButton = document.getElementById("bookCoverButton");
   const bookAgainButton = document.getElementById("bookAgainButton");
@@ -5678,6 +5744,7 @@ body[data-mode="memory"] .vignette {
   let viewSinTilt = 0;
   let photoDatabasePromise = null;
   let burstClassTimer = 0;
+  let burstPhotoTimer = 0;
 
   function hexToRgb(hex) {
     const value = hex.replace("#", "");
@@ -5982,6 +6049,7 @@ body[data-mode="memory"] .vignette {
     updateWish();
 
     if (!options.silent) {
+      hideBurstOriginalPhoto();
       modeFlash.classList.remove("is-flashing");
       void modeFlash.offsetWidth;
       modeFlash.classList.add("is-flashing");
@@ -8629,7 +8697,9 @@ body[data-mode="memory"] .vignette {
       ctx.restore();
     }
     ctx.restore();
-    drawBurstHeroPhoto(metrics);
+    if (!burstOriginalPhoto || burstOriginalPhoto.hidden) {
+      drawBurstHeroPhoto(metrics);
+    }
   }
 
   function drawBurstHeroPhoto(metrics) {
@@ -8697,6 +8767,44 @@ body[data-mode="memory"] .vignette {
     targetCtx.drawImage(image, sx, sy, sw, sh, x, y, width, height);
   }
 
+  function hideBurstOriginalPhoto() {
+    if (!burstOriginalPhoto) return;
+    window.clearTimeout(burstPhotoTimer);
+    burstOriginalPhoto.classList.remove("is-visible");
+    burstOriginalPhoto.hidden = true;
+    if (burstOriginalImage) burstOriginalImage.removeAttribute("src");
+  }
+
+  function showBurstOriginalPhoto(metrics) {
+    if (!burstOriginalPhoto || !burstOriginalImage) return;
+    const record = activePhotoRecord();
+    window.clearTimeout(burstPhotoTimer);
+    burstOriginalPhoto.classList.remove("is-visible");
+    if (!record) {
+      burstOriginalPhoto.hidden = true;
+      burstOriginalImage.removeAttribute("src");
+      return;
+    }
+
+    // The scene canvas is intentionally pixel-sized. The burst photo is
+    // therefore shown as a DOM <img> using the untouched local Blob URL so
+    // the imported image keeps its original dimensions and sharpness.
+    burstOriginalImage.src = record.url;
+    burstOriginalImage.alt = record.name || "原图照片";
+    const center = projectPoint(0, TREE_H * 0.52, 0, metrics);
+    burstOriginalPhoto.style.setProperty("--burst-photo-x", `${center.x}px`);
+    burstOriginalPhoto.style.setProperty("--burst-photo-y", `${center.y}px`);
+    burstOriginalPhoto.hidden = false;
+    void burstOriginalPhoto.offsetWidth;
+    burstOriginalPhoto.classList.add("is-visible");
+    burstPhotoTimer = window.setTimeout(() => {
+      burstOriginalPhoto.classList.remove("is-visible");
+      burstPhotoTimer = window.setTimeout(() => {
+        burstOriginalPhoto.hidden = true;
+      }, 420);
+    }, 3860);
+  }
+
   function triggerTreeBurst() {
     state.burstStart = state.frameTime;
     state.burstHold = false;
@@ -8709,6 +8817,7 @@ body[data-mode="memory"] .vignette {
       document.body.classList.remove("is-bursting");
     }, 3980);
     const metrics = treeScreenMetrics();
+    showBurstOriginalPhoto(metrics);
     const centerX = metrics.baseX;
     const centerY = metrics.baseY - metrics.height * 0.48;
     shockwaves.push({
@@ -8727,6 +8836,7 @@ body[data-mode="memory"] .vignette {
     state.burstHold = false;
     state.assemblyStart = state.frameTime;
     clearTimeout(burstClassTimer);
+    hideBurstOriginalPhoto();
     document.body.classList.remove("is-bursting");
     shockwaves.push({
       x: treeScreenMetrics().baseX,

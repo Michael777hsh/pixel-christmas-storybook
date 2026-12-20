@@ -1106,3 +1106,63 @@ body.is-bursting .photo-ornament {
     bottom: 47px;
   }
 }
+
+/* The burst photo is a direct DOM copy of the imported original, not a
+   rasterized sample from the low-resolution scene canvas. */
+.burst-original-photo {
+  position: absolute;
+  z-index: 18;
+  top: var(--burst-photo-y, 48%);
+  left: var(--burst-photo-x, 61%);
+  max-width: min(56vw, 680px);
+  max-height: 66vh;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid rgba(255, 238, 197, 0.82);
+  border-radius: 8px;
+  background: rgba(49, 18, 23, 0.94);
+  box-shadow:
+    8px 9px 0 rgba(24, 8, 12, 0.68),
+    0 30px 100px rgba(0, 0, 0, 0.66),
+    0 0 74px rgba(255, 218, 150, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -48%) scale(0.46) rotate(-4deg);
+  transition:
+    opacity 360ms ease,
+    transform 560ms cubic-bezier(0.16, 0.82, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+.burst-original-photo.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) rotate(0);
+}
+
+.burst-original-photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(52vw, 656px);
+  max-height: 63vh;
+  border-radius: 3px;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 720px) {
+  .burst-original-photo {
+    max-width: calc(100vw - 38px);
+    max-height: 58vh;
+    padding: 6px;
+    border-radius: 6px;
+  }
+
+  .burst-original-photo img {
+    max-width: calc(100vw - 52px);
+    max-height: 55vh;
+  }
+}

@@ -43,6 +43,8 @@
   const spotlightNext = document.getElementById("spotlightNext");
   const spotlightBackdrop = document.getElementById("spotlightBackdrop");
   const closeSpotlightButton = document.getElementById("closeSpotlightButton");
+  const burstOriginalPhoto = document.getElementById("burstOriginalPhoto");
+  const burstOriginalImage = document.getElementById("burstOriginalImage");
   const storybookOverlay = document.getElementById("storybookOverlay");
   const bookCoverButton = document.getElementById("bookCoverButton");
   const bookAgainButton = document.getElementById("bookAgainButton");
@@ -203,6 +205,7 @@
   let viewSinTilt = 0;
   let photoDatabasePromise = null;
   let burstClassTimer = 0;
+  let burstPhotoTimer = 0;
 
   function hexToRgb(hex) {
     const value = hex.replace("#", "");
@@ -507,6 +510,7 @@
     updateWish();
 
     if (!options.silent) {
+      hideBurstOriginalPhoto();
       modeFlash.classList.remove("is-flashing");
       void modeFlash.offsetWidth;
       modeFlash.classList.add("is-flashing");
@@ -3154,7 +3158,9 @@
       ctx.restore();
     }
     ctx.restore();
-    drawBurstHeroPhoto(metrics);
+    if (!burstOriginalPhoto || burstOriginalPhoto.hidden) {
+      drawBurstHeroPhoto(metrics);
+    }
   }
 
   function drawBurstHeroPhoto(metrics) {
@@ -3222,6 +3228,44 @@
     targetCtx.drawImage(image, sx, sy, sw, sh, x, y, width, height);
   }
 
+  function hideBurstOriginalPhoto() {
+    if (!burstOriginalPhoto) return;
+    window.clearTimeout(burstPhotoTimer);
+    burstOriginalPhoto.classList.remove("is-visible");
+    burstOriginalPhoto.hidden = true;
+    if (burstOriginalImage) burstOriginalImage.removeAttribute("src");
+  }
+
+  function showBurstOriginalPhoto(metrics) {
+    if (!burstOriginalPhoto || !burstOriginalImage) return;
+    const record = activePhotoRecord();
+    window.clearTimeout(burstPhotoTimer);
+    burstOriginalPhoto.classList.remove("is-visible");
+    if (!record) {
+      burstOriginalPhoto.hidden = true;
+      burstOriginalImage.removeAttribute("src");
+      return;
+    }
+
+    // The scene canvas is intentionally pixel-sized. The burst photo is
+    // therefore shown as a DOM <img> using the untouched local Blob URL so
+    // the imported image keeps its original dimensions and sharpness.
+    burstOriginalImage.src = record.url;
+    burstOriginalImage.alt = record.name || "原图照片";
+    const center = projectPoint(0, TREE_H * 0.52, 0, metrics);
+    burstOriginalPhoto.style.setProperty("--burst-photo-x", `${center.x}px`);
+    burstOriginalPhoto.style.setProperty("--burst-photo-y", `${center.y}px`);
+    burstOriginalPhoto.hidden = false;
+    void burstOriginalPhoto.offsetWidth;
+    burstOriginalPhoto.classList.add("is-visible");
+    burstPhotoTimer = window.setTimeout(() => {
+      burstOriginalPhoto.classList.remove("is-visible");
+      burstPhotoTimer = window.setTimeout(() => {
+        burstOriginalPhoto.hidden = true;
+      }, 420);
+    }, 3860);
+  }
+
   function triggerTreeBurst() {
     state.burstStart = state.frameTime;
     state.burstHold = false;
@@ -3234,6 +3278,7 @@
       document.body.classList.remove("is-bursting");
     }, 3980);
     const metrics = treeScreenMetrics();
+    showBurstOriginalPhoto(metrics);
     const centerX = metrics.baseX;
     const centerY = metrics.baseY - metrics.height * 0.48;
     shockwaves.push({
@@ -3252,6 +3297,7 @@
     state.burstHold = false;
     state.assemblyStart = state.frameTime;
     clearTimeout(burstClassTimer);
+    hideBurstOriginalPhoto();
     document.body.classList.remove("is-bursting");
     shockwaves.push({
       x: treeScreenMetrics().baseX,
