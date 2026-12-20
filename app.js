@@ -3951,7 +3951,7 @@
       "is-leaving",
     );
     for (const leaf of bookLeaves) {
-      leaf.classList.remove("is-turned", "is-turning");
+      leaf.classList.remove("is-turned", "is-turning", "is-settled");
     }
     storybookOverlay.hidden = false;
     document.body.classList.remove("book-opened");
@@ -3991,7 +3991,10 @@
     bookTimer = window.setTimeout(() => {
       leaf.classList.remove("is-turning");
       storybookOverlay.classList.remove("is-turning");
-      bookBusy = false;
+      bookTimer = window.setTimeout(() => {
+        leaf.classList.add("is-settled");
+        bookBusy = false;
+      }, 48);
     }, BOOK_TURN_MS);
   }
 

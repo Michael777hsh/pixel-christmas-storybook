@@ -798,16 +798,16 @@ body {
    turning, mirroring every character on the left page. Keep the 3D animation,
    then settle the turned leaf with a 2D move and show its back face without a
    rotation. The final spread stays in the same position and reads normally. */
-html.is-wechat .book-leaf.is-turned:not(.is-turning) {
+html.is-wechat .book-leaf.is-turned.is-settled {
   transform: translate3d(-100%, 0, 0);
   transition: none;
 }
 
-html.is-wechat .book-leaf.is-turned:not(.is-turning) .book-leaf-face--front {
+html.is-wechat .book-leaf.is-turned.is-settled .book-leaf-face--front {
   visibility: hidden !important;
 }
 
-html.is-wechat .book-leaf.is-turned:not(.is-turning) .book-leaf-face--back {
+html.is-wechat .book-leaf.is-turned.is-settled .book-leaf-face--back {
   visibility: visible !important;
   -webkit-backface-visibility: visible;
   backface-visibility: visible;
@@ -818,12 +818,11 @@ html.is-wechat .book-leaf.is-turned:not(.is-turning) .book-leaf-face--back {
 /* Prevent the next page's characters from bleeding through during the 3D
    cover opening and page-turn frames. The paper remains visible; only text
    waits until the leaf has settled in its stable 2D position. */
-html.is-wechat .book-leaf:not(.is-turned) .book-leaf-face--back > *,
-html.is-wechat .book-leaf.is-turning .book-leaf-face--back > * {
+html.is-wechat .book-leaf-face--back > * {
   visibility: hidden !important;
 }
 
-html.is-wechat .book-leaf.is-turned:not(.is-turning) .book-leaf-face--back > * {
+html.is-wechat .book-leaf.is-turned.is-settled .book-leaf-face--back > * {
   visibility: visible !important;
 }
 
