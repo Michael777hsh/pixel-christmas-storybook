@@ -25,7 +25,7 @@
         </svg>
       </span>
       <span>
-        <strong>PIXEL NOËL</strong>
+        <strong>JOYEUX NOËL</strong>
         <small>Interactive Storybook</small>
       </span>
     </div>
@@ -71,9 +71,9 @@
         <span class="date-line"></span>
         <span id="dateLabel">25 · DEC · 2026</span>
       </div>
-      <p class="greeting">TO <span id="greetingName">平安喜乐</span></p>
+      <p class="greeting">TO <span id="greetingName">你</span></p>
       <h1 id="mainTitle">Merry<br><em>Christmas</em></h1>
-      <p class="wish" id="wishText">愿平安喜乐的每个愿望，都有星光回应。</p>
+      <p class="wish" id="wishText">愿你的每个愿望，都有星光回应。</p>
       <div class="scene-label">
         <span class="live-dot"></span>
         <span id="sceneLabel">01 / 极光星河</span>
@@ -133,7 +133,7 @@
       <label class="name-field">
         <span>写给谁</span>
         <span class="input-wrap">
-          <input id="nameInput" type="text" maxlength="20" value="平安喜乐" autocomplete="off" placeholder="输入名字">
+          <input id="nameInput" type="text" maxlength="20" value="你" autocomplete="off" placeholder="输入名字">
           <button id="clearNameButton" type="button" aria-label="清空名字">×</button>
         </span>
       </label>
@@ -200,7 +200,7 @@
           <img id="spotlightImage" alt="弹出的回忆照片">
           <figcaption>
             <span>OUR MEMORY</span>
-            <strong id="spotlightCaption">TO · 平安喜乐</strong>
+            <strong id="spotlightCaption">TO · 你</strong>
           </figcaption>
         </figure>
         <button class="spotlight-nav spotlight-nav--next" id="spotlightNext" type="button" aria-label="下一张照片">→</button>
@@ -213,87 +213,398 @@
 
   <div class="mode-flash" aria-hidden="true"></div>
 
-  <div class="storybook-overlay" id="storybookOverlay">
+  <div class="storybook-overlay" id="storybookOverlay" tabindex="-1">
     <div class="storybook-lights" aria-hidden="true"></div>
+    <div class="book-snow book-snow--back" aria-hidden="true">
+      <i style="--x:3%;--delay:-2.4s;--dur:13s;--size:2px;--drift:16px;--alpha:.42"></i>
+      <i style="--x:9%;--delay:-9.1s;--dur:16s;--size:1.5px;--drift:-12px;--alpha:.34"></i>
+      <i style="--x:17%;--delay:-5.6s;--dur:12s;--size:2.5px;--drift:10px;--alpha:.46"></i>
+      <i style="--x:24%;--delay:-11.3s;--dur:15s;--size:1.5px;--drift:18px;--alpha:.3"></i>
+      <i style="--x:31%;--delay:-1.2s;--dur:11s;--size:2px;--drift:-14px;--alpha:.4"></i>
+      <i style="--x:38%;--delay:-7.8s;--dur:14s;--size:3px;--drift:9px;--alpha:.36"></i>
+      <i style="--x:46%;--delay:-3.9s;--dur:17s;--size:1.5px;--drift:-20px;--alpha:.3"></i>
+      <i style="--x:54%;--delay:-13.2s;--dur:12.5s;--size:2px;--drift:14px;--alpha:.44"></i>
+      <i style="--x:61%;--delay:-6.4s;--dur:15.5s;--size:2.5px;--drift:-11px;--alpha:.34"></i>
+      <i style="--x:68%;--delay:-0.8s;--dur:13.5s;--size:1.5px;--drift:21px;--alpha:.4"></i>
+      <i style="--x:76%;--delay:-10.6s;--dur:11.5s;--size:2px;--drift:-15px;--alpha:.46"></i>
+      <i style="--x:83%;--delay:-4.3s;--dur:16.5s;--size:3px;--drift:8px;--alpha:.32"></i>
+      <i style="--x:90%;--delay:-8.7s;--dur:12s;--size:2px;--drift:-17px;--alpha:.42"></i>
+      <i style="--x:96%;--delay:-14.8s;--dur:14.5s;--size:1.5px;--drift:12px;--alpha:.36"></i>
+    </div>
+    <div class="book-snow book-snow--front" aria-hidden="true">
+      <i style="--x:7%;--delay:-3.2s;--dur:8.5s;--size:4px;--drift:22px;--alpha:.5"></i>
+      <i style="--x:28%;--delay:-6.9s;--dur:7s;--size:3px;--drift:-18px;--alpha:.42"></i>
+      <i style="--x:51%;--delay:-1.6s;--dur:9.5s;--size:4.5px;--drift:16px;--alpha:.38"></i>
+      <i style="--x:73%;--delay:-5.1s;--dur:7.5s;--size:3px;--drift:-24px;--alpha:.46"></i>
+      <i style="--x:93%;--delay:-8.2s;--dur:8s;--size:4px;--drift:14px;--alpha:.4"></i>
+    </div>
     <div class="storybook-stage" aria-label="翻开圣诞故事书">
+      <div class="book-aura" aria-hidden="true"></div>
       <div class="book-shadow" aria-hidden="true"></div>
       <div class="book-pages">
         <section class="book-page book-page--left" aria-hidden="true">
+          <span class="book-page-ornament" aria-hidden="true">✦</span>
           <span class="book-page-kicker">TO</span>
-          <strong id="bookRecipient">平安喜乐</strong>
+          <strong id="bookRecipient">你</strong>
           <span class="book-page-rule"></span>
           <p>愿这一页的雪，落在你身边；愿这一树的光，回应你的每一个愿望。</p>
+          <span class="book-page-imprint">A LITTLE CHRISTMAS STORY</span>
         </section>
         <section class="book-page book-page--right" aria-hidden="true">
           <span class="book-page-pixel-star">✦</span>
-          <span>A LITTLE STORY</span>
+          <span class="book-page-side-note">II</span>
+          <span class="book-page-seal" aria-hidden="true">
+            <i>✦</i>
+            <small>DEC · 25</small>
+          </span>
+          <span class="book-page-kicker">A LITTLE STORY</span>
           <strong>FOR YOU</strong>
+          <span class="book-page-rule book-page-rule--right"></span>
+          <p>愿你在这一夜，找到属于自己的那颗星。</p>
+          <span class="book-page-imprint">TURN THE PAGE · STEP INTO THE SNOW</span>
         </section>
+        <div class="book-flip-shadow" aria-hidden="true"></div>
+        <div class="book-endpaper" aria-hidden="true">
+          <span class="book-inside-star">✦</span>
+          <span class="book-inside-kicker">THIS STORY BELONGS TO</span>
+          <strong data-book-recipient>你</strong>
+          <span class="book-inside-rule"></span>
+          <span class="book-inside-note">A LETTER FOR YOU · 一封写给你的信</span>
+          <span class="book-inside-foot">25 · DEC · A LITTLE LIGHT</span>
+        </div>
+        <article class="book-leaf" data-leaf="3">
+          <div class="book-leaf-face book-leaf-face--front">
+            <span class="book-leaf-kicker">V · MERRY CHRISTMAS</span>
+            <div class="book-letter book-letter--ending">
+              <span class="book-leaf-title">Merry<br><em>Christmas</em></span>
+              <span class="book-leaf-rule"></span>
+              <div class="book-leaf-note">
+                <p>礼物已经挂在树上，雪夜的村庄也在下一页等着你。</p>
+                <p>愿这个圣诞夜，有惊喜、有欢笑，也有值得珍藏的美好回忆。</p>
+                <p>去点亮属于你的那棵树吧！</p>
+                <p class="book-letter-farewell">圣诞快乐！</p>
+              </div>
+            </div>
+            <span class="book-enter">走进雪夜 <i>✦</i></span>
+          </div>
+        </article>
+        <article class="book-leaf" data-leaf="2">
+          <div class="book-leaf-face book-leaf-face--front">
+            <span class="book-leaf-kicker">III · 愿望</span>
+            <div class="book-letter">
+              <p>愿圣诞的雪花为你带来好运，愿树上的每一盏灯，都照亮你心中的小小愿望。</p>
+              <p>愿生活多一些惊喜，少一些烦恼；愿温暖的灯火常伴左右，浪漫的星光点缀日常，每一个期待都能慢慢实现。</p>
+            </div>
+            <button class="book-skip" type="button">直接进入雪夜 →</button>
+          </div>
+          <div class="book-leaf-face book-leaf-face--back">
+            <span class="book-leaf-kicker">IV · 新年</span>
+            <div class="book-letter">
+              <p>新的一年，愿你平安健康，万事顺遂；愿眼里有光，心中有热爱，脚下有方向。</p>
+              <p>希望你能遇见更多美好，也有勇气奔赴自己喜欢的生活。无论未来有多少新的风景，都希望你始终被温柔以待。</p>
+            </div>
+          </div>
+        </article>
+        <article class="book-leaf" data-leaf="1">
+          <div class="book-leaf-face book-leaf-face--front">
+            <span class="book-leaf-kicker">I · 写给 <span data-book-recipient>你</span></span>
+            <div class="book-letter">
+              <p>亲爱的<span class="book-letter-name" data-book-recipient>你</span>：</p>
+              <p>圣诞的钟声又一次响起了。这一年过得很快，许多日常的小事还留在记忆里，转眼间，冬天已经悄悄来到。趁着这个特别的夜晚，想用几页文字，为你送上一份温暖的祝福。</p>
+            </div>
+            <button class="book-skip" type="button">直接进入雪夜 →</button>
+          </div>
+          <div class="book-leaf-face book-leaf-face--back">
+            <div class="book-silent-page" aria-hidden="true">
+              <i>✦</i>
+              <span></span>
+              <i>✦</i>
+            </div>
+          </div>
+        </article>
+        <div class="book-light-leak" aria-hidden="true"></div>
       </div>
       <button class="book-cover" id="bookCoverButton" type="button" aria-label="翻开圣诞故事书">
-        <span class="book-spine" aria-hidden="true"></span>
-        <span class="book-cover-frame">
-          <span class="book-kicker">A PIXEL CHRISTMAS STORY</span>
-          <span class="book-cameo" aria-hidden="true">
-            <svg viewBox="0 0 220 150" role="presentation" shape-rendering="crispEdges">
-              <rect width="220" height="150" fill="#07090c"/>
-              <g fill="#f7f7ef">
-                <rect x="13" y="13" width="4" height="4"/>
-                <rect x="36" y="27" width="3" height="3"/>
-                <rect x="63" y="12" width="5" height="5"/>
-                <rect x="91" y="30" width="3" height="3"/>
-                <rect x="121" y="15" width="4" height="4"/>
-                <rect x="151" y="25" width="3" height="3"/>
-                <rect x="182" y="12" width="5" height="5"/>
-                <rect x="205" y="34" width="3" height="3"/>
-                <rect x="24" y="52" width="4" height="4"/>
-                <rect x="73" y="57" width="3" height="3"/>
-                <rect x="143" y="50" width="5" height="5"/>
-                <rect x="192" y="58" width="3" height="3"/>
-              </g>
-              <g fill="#171b20" stroke="#f5eee0" stroke-width="1">
-                <circle cx="57" cy="73" r="9"/>
-                <circle cx="104" cy="47" r="6"/>
-                <circle cx="162" cy="68" r="11"/>
-              </g>
-              <path d="M0 106c22-9 41 7 63-2s42-4 62 2 54-10 95 3v41H0Z" fill="#b9686a"/>
-              <path d="M0 118c28-6 49 4 74-1s43 5 66 1 48-7 80 2v30H0Z" fill="#cc7c7b"/>
-              <g>
-                <rect x="101" y="83" width="19" height="26" fill="#1f5d45"/>
-                <rect x="94" y="95" width="33" height="17" fill="#247253"/>
-                <rect x="87" y="106" width="47" height="21" fill="#1a5a43"/>
-                <rect x="79" y="120" width="63" height="19" fill="#164d3a"/>
-                <rect x="108" y="78" width="5" height="7" fill="#f5d26e"/>
-                <rect x="103" y="99" width="4" height="4" fill="#ff6667"/>
-                <rect x="118" y="111" width="4" height="4" fill="#51e0c0"/>
-                <rect x="89" y="121" width="4" height="4" fill="#ffe36e"/>
-              </g>
-              <g stroke="#f5eee0" stroke-width="1">
-                <rect x="37" y="118" width="19" height="17" fill="#d5a842"/>
-                <rect x="37" y="118" width="7" height="17" fill="#295cc7"/>
-                <rect x="51" y="118" width="5" height="17" fill="#295cc7"/>
-                <rect x="64" y="124" width="18" height="16" fill="#c34d53"/>
-                <rect x="64" y="124" width="6" height="16" fill="#f2e4c8"/>
-                <rect x="76" y="124" width="6" height="16" fill="#f2e4c8"/>
-                <rect x="145" y="122" width="20" height="18" fill="#344f8b"/>
-                <rect x="145" y="122" width="7" height="18" fill="#d9a33e"/>
-                <rect x="158" y="122" width="7" height="18" fill="#d9a33e"/>
-                <rect x="170" y="118" width="16" height="20" fill="#b84b50"/>
-                <rect x="170" y="118" width="16" height="6" fill="#e2d7c4"/>
-              </g>
-              <g fill="#fff" stroke="#11151b" stroke-width="1">
-                <circle cx="31" cy="95" r="6"/>
-                <circle cx="187" cy="100" r="5"/>
-                <circle cx="72" cy="87" r="4"/>
-                <circle cx="152" cy="92" r="6"/>
-              </g>
+        <span class="book-cover-front">
+          <span class="book-spine" aria-hidden="true">
+            <i class="book-spine-title">JOYEUX NOËL</i>
+          </span>
+          <span class="book-corner book-corner--tl" aria-hidden="true"></span>
+          <span class="book-corner book-corner--tr" aria-hidden="true"></span>
+          <span class="book-corner book-corner--bl" aria-hidden="true"></span>
+          <span class="book-corner book-corner--br" aria-hidden="true"></span>
+          <span class="book-cover-frame">
+            <span class="book-kicker">A PIXEL CHRISTMAS STORY</span>
+          <span class="book-cameo-wrap" aria-hidden="true">
+            <span class="book-cameo">
+              <svg viewBox="0 0 220 150" role="presentation" shape-rendering="crispEdges">
+                <defs>
+                  <g id="cv-pine">
+                    <path d="M5 0 9 8H7l3 5H0l3-5H1Z" fill="#173541"/>
+                    <path d="M4 1h2v3H4Z" fill="#e6eef8"/>
+                    <rect x="4" y="13" width="2" height="2" fill="#3a2418"/>
+                  </g>
+                </defs>
+                <rect width="220" height="150" fill="#e6ebf7"/>
+                <rect width="220" height="34" fill="#0b1028"/>
+                <rect y="34" width="220" height="20" fill="#121a3c"/>
+                <rect y="54" width="220" height="18" fill="#1a2450"/>
+                <rect y="72" width="220" height="16" fill="#263463"/>
+                <rect y="88" width="220" height="14" fill="#334470"/>
+                <g fill="#46d9a4" opacity=".42">
+                  <rect x="20" y="26" width="26" height="4"/>
+                  <rect x="46" y="22" width="26" height="4"/>
+                  <rect x="72" y="16" width="26" height="4"/>
+                  <rect x="98" y="10" width="26" height="4"/>
+                  <rect x="124" y="6" width="30" height="4"/>
+                </g>
+                <g fill="#57c8e8" opacity=".3">
+                  <rect x="70" y="34" width="26" height="4"/>
+                  <rect x="96" y="28" width="26" height="4"/>
+                  <rect x="122" y="22" width="26" height="4"/>
+                  <rect x="148" y="16" width="26" height="4"/>
+                </g>
+                <g fill="#9b86e6" opacity=".28">
+                  <rect x="120" y="40" width="26" height="4"/>
+                  <rect x="146" y="34" width="26" height="4"/>
+                  <rect x="172" y="28" width="26" height="4"/>
+                  <rect x="198" y="22" width="22" height="4"/>
+                </g>
+                <g fill="#fff8e0">
+                  <rect x="10" y="8" width="2" height="2" opacity=".7"/>
+                  <rect x="26" y="14" width="2" height="2" opacity=".9"/>
+                  <rect x="44" y="6" width="2" height="2" opacity=".6"/>
+                  <rect x="60" y="12" width="2" height="2" opacity=".85"/>
+                  <rect x="78" y="22" width="2" height="2" opacity=".55"/>
+                  <rect x="88" y="6" width="2" height="2" opacity=".8"/>
+                  <rect x="106" y="26" width="2" height="2" opacity=".6"/>
+                  <rect x="114" y="14" width="2" height="2" opacity=".75"/>
+                  <rect x="134" y="22" width="2" height="2" opacity=".65"/>
+                  <rect x="140" y="8" width="2" height="2" opacity=".85"/>
+                  <rect x="158" y="14" width="2" height="2" opacity=".6"/>
+                  <rect x="196" y="8" width="2" height="2" opacity=".8"/>
+                  <rect x="206" y="30" width="2" height="2" opacity=".6"/>
+                  <rect x="188" y="46" width="2" height="2" opacity=".7"/>
+                  <rect x="6" y="28" width="2" height="2" opacity=".55"/>
+                  <rect x="70" y="8" width="2" height="2" opacity=".7"/>
+                  <rect x="150" y="40" width="2" height="2" opacity=".55"/>
+                  <rect x="18" y="20" width="2" height="2" opacity=".65"/>
+                </g>
+                <g fill="#fffdf2">
+                  <rect x="33" y="17" width="2" height="6"/>
+                  <rect x="31" y="19" width="6" height="2"/>
+                  <rect x="95" y="43" width="2" height="6"/>
+                  <rect x="93" y="45" width="6" height="2"/>
+                  <rect x="207" y="11" width="2" height="6"/>
+                  <rect x="205" y="13" width="6" height="2"/>
+                </g>
+                <g fill="#f6ecc4" opacity=".9">
+                  <rect x="58" y="52" width="2" height="2"/>
+                  <rect x="66" y="50" width="2" height="2"/>
+                  <rect x="74" y="48" width="2" height="2"/>
+                  <rect x="96" y="38" width="4" height="3" fill="#7a4a2a"/>
+                  <rect x="100" y="37" width="2" height="1" fill="#7a4a2a"/>
+                  <rect x="106" y="36" width="4" height="3" fill="#7a4a2a"/>
+                  <rect x="110" y="35" width="2" height="1" fill="#7a4a2a"/>
+                  <rect x="116" y="34" width="4" height="3" fill="#7a4a2a"/>
+                  <rect x="120" y="33" width="2" height="1" fill="#7a4a2a"/>
+                  <rect x="78" y="42" width="12" height="5" fill="#c8322f"/>
+                  <rect x="80" y="40" width="3" height="2" fill="#e8c060"/>
+                  <rect x="77" y="47" width="14" height="1" fill="#e8c060"/>
+                </g>
+                <g shape-rendering="geometricPrecision">
+                  <circle cx="176" cy="30" r="17" fill="#f6ecc4" opacity=".12"/>
+                </g>
+                <g fill="#f6ecc4">
+                  <rect x="173" y="21" width="6" height="2"/>
+                  <rect x="169" y="23" width="14" height="2"/>
+                  <rect x="167" y="25" width="18" height="2"/>
+                  <rect x="167" y="27" width="18" height="2"/>
+                  <rect x="167" y="29" width="18" height="2"/>
+                  <rect x="167" y="31" width="18" height="2"/>
+                  <rect x="167" y="33" width="18" height="2"/>
+                  <rect x="169" y="35" width="14" height="2"/>
+                  <rect x="173" y="37" width="6" height="2"/>
+                </g>
+                <g fill="#e3d49f">
+                  <rect x="171" y="28" width="3" height="3"/>
+                  <rect x="178" y="33" width="2" height="2"/>
+                  <rect x="179" y="25" width="2" height="2"/>
+                </g>
+                <path d="M0 86 22 62 40 74 60 52 82 72 106 54 128 72 152 50 174 70 194 60 220 82V150H0Z" fill="#5b6fa3"/>
+                <path d="M56 56 60 52 64 56 62 58 60 56 58 58ZM148 54 152 50 156 54 154 56 152 54 150 56ZM102 58 106 54 110 58 108 60 106 58 104 60Z" fill="#dfe6f6"/>
+                <path d="M0 98 26 78 48 90 76 70 100 90 126 74 154 92 184 78 220 94V150H0Z" fill="#3b4c80"/>
+                <path d="M72 74 76 70 80 74 78 76 76 74 74 76ZM122 78 126 74 130 78 128 80 126 78 124 80ZM180 82 184 78 188 82 186 84 184 82 182 84Z" fill="#c9d5ef"/>
+                <rect y="92" width="220" height="4" fill="#334470" opacity=".45"/>
+                <use href="#cv-pine" x="86" y="94"/>
+                <use href="#cv-pine" x="97" y="92"/>
+                <use href="#cv-pine" x="120" y="95"/>
+                <use href="#cv-pine" x="131" y="92"/>
+                <use href="#cv-pine" x="142" y="94"/>
+                <use href="#cv-pine" x="158" y="96"/>
+                <rect y="102" width="220" height="48" fill="#e6ebf7"/>
+                <path d="M0 114h36v2h44v-2h48v2h52v2H0Z" fill="#c9d3ea" opacity=".7"/>
+                <rect y="142" width="220" height="8" fill="#c3cde6"/>
+                <path d="M46 112h6v4h8v4h10v4h22v4h8v6h-8v-2H58v-4H48v-4h-4v-4h-4Z" fill="#b9c3dd"/>
+                <rect x="4" y="100" width="16" height="12" fill="#6b4430"/>
+                <path d="M2 102 12 93 22 102Z" fill="#4a2a22"/>
+                <path d="M2 102 12 93 22 102 19 102 12 96 5 102Z" fill="#f4f7ff"/>
+                <rect x="9" y="104" width="5" height="5" fill="#ffd979"/>
+                <rect x="10" y="105" width="2" height="2" fill="#ffb13b"/>
+                <rect x="50" y="88" width="3" height="6" fill="#7a3a32"/>
+                <rect x="50" y="87" width="3" height="1" fill="#ffffff"/>
+                <g fill="#d7dcea">
+                  <rect x="51" y="84" width="2" height="2" opacity=".85"/>
+                  <rect x="53" y="80" width="2" height="2" opacity=".6"/>
+                  <rect x="55" y="76" width="2" height="2" opacity=".38"/>
+                  <rect x="57" y="72" width="2" height="2" opacity=".2"/>
+                </g>
+                <rect x="30" y="96" width="26" height="16" fill="#6b4430"/>
+                <rect x="30" y="100" width="26" height="1" fill="#5a3726"/>
+                <rect x="30" y="104" width="26" height="1" fill="#5a3726"/>
+                <rect x="30" y="108" width="26" height="1" fill="#5a3726"/>
+                <path d="M27 98 43 86 59 98Z" fill="#5a2f26"/>
+                <path d="M27 98 43 86 59 98 55 98 43 89 31 98Z" fill="#f4f7ff"/>
+                <rect x="35" y="100" width="6" height="6" fill="#ffd979"/>
+                <rect x="36" y="102" width="2" height="2" fill="#ffb13b"/>
+                <rect x="45" y="100" width="6" height="6" fill="#ffd979"/>
+                <rect x="46" y="102" width="2" height="2" fill="#ffb13b"/>
+                <rect x="41" y="106" width="4" height="6" fill="#3a2014"/>
+                <rect x="28" y="112" width="30" height="3" fill="#ffcf7a" opacity=".4"/>
+                <rect x="64" y="101" width="18" height="12" fill="#8c3a36"/>
+                <path d="M62 103 73 93 84 103Z" fill="#4a2a22"/>
+                <path d="M62 103 73 93 84 103 81 103 73 96 65 103Z" fill="#f4f7ff"/>
+                <rect x="68" y="105" width="5" height="5" fill="#ffd979"/>
+                <rect x="69" y="106" width="2" height="2" fill="#ffb13b"/>
+                <rect x="76" y="107" width="3" height="6" fill="#3a2014"/>
+                <rect x="62" y="113" width="22" height="3" fill="#ffcf7a" opacity=".35"/>
+                <rect x="90" y="104" width="1" height="9" fill="#2a2a30"/>
+                <rect x="88" y="102" width="5" height="3" fill="#ffe9a8"/>
+                <rect x="87" y="101" width="7" height="5" fill="#ffcf7a" opacity=".25"/>
+                <rect x="147" y="106" width="1" height="7" fill="#2a2a30"/>
+                <rect x="145" y="104" width="5" height="3" fill="#ffe9a8"/>
+                <rect x="144" y="103" width="7" height="5" fill="#ffcf7a" opacity=".25"/>
+                <path d="M94 130h12v-2h32v2h12v6h-4v4h-48v-4h-4Z" fill="#2b4478"/>
+                <rect x="100" y="133" width="12" height="2" fill="#6f8fc9" opacity=".7"/>
+                <rect x="124" y="135" width="12" height="2" fill="#6f8fc9" opacity=".6"/>
+                <rect x="110" y="130" width="10" height="1" fill="#9fb7e6" opacity=".6"/>
+                <rect x="104" y="136" width="3" height="2" fill="#e9c06a" opacity=".85"/>
+                <rect x="132" y="132" width="3" height="2" fill="#e9c06a" opacity=".75"/>
+                <rect x="118" y="137" width="3" height="2" fill="#ffd979" opacity=".6"/>
+                <g fill="#6b4430">
+                  <rect x="146" y="116" width="1" height="5"/>
+                  <rect x="152" y="116" width="1" height="5"/>
+                  <rect x="158" y="116" width="1" height="5"/>
+                  <rect x="164" y="116" width="1" height="5"/>
+                  <rect x="145" y="117" width="21" height="1"/>
+                  <rect x="145" y="119" width="21" height="1"/>
+                </g>
+                <g fill="#ffffff">
+                  <rect x="146" y="115" width="1" height="1"/>
+                  <rect x="152" y="115" width="1" height="1"/>
+                  <rect x="158" y="115" width="1" height="1"/>
+                  <rect x="164" y="115" width="1" height="1"/>
+                </g>
+                <rect x="86" y="113" width="7" height="4" fill="#ffffff"/>
+                <rect x="87" y="110" width="4" height="3" fill="#ffffff"/>
+                <rect x="87" y="108" width="4" height="1" fill="#22252b"/>
+                <rect x="88" y="106" width="2" height="2" fill="#22252b"/>
+                <rect x="88" y="111" width="1" height="1" fill="#22252b"/>
+                <rect x="90" y="111" width="1" height="1" fill="#22252b"/>
+                <rect x="91" y="112" width="1" height="1" fill="#e8702a"/>
+                <rect x="168" y="92" width="22" height="22" fill="#d9c7a8"/>
+                <path d="M165 95 179 82 193 95Z" fill="#4a2a22"/>
+                <path d="M165 95 179 82 193 95 190 95 179 85 168 95Z" fill="#f4f7ff"/>
+                <rect x="170" y="98" width="18" height="1" fill="#b89a70"/>
+                <rect x="170" y="108" width="18" height="1" fill="#b89a70"/>
+                <rect x="176" y="100" width="5" height="7" fill="#ffd979"/>
+                <rect x="177" y="102" width="2" height="2" fill="#ffb13b"/>
+                <rect x="176" y="108" width="6" height="6" fill="#3a2014"/>
+                <rect x="176" y="84" width="2" height="4" fill="#7a3a32"/>
+                <rect x="196" y="100" width="18" height="12" fill="#4f5d86"/>
+                <path d="M194 102 205 93 216 102Z" fill="#4a2a22"/>
+                <path d="M194 102 205 93 216 102 213 102 205 96 197 102Z" fill="#f4f7ff"/>
+                <rect x="202" y="104" width="5" height="5" fill="#ffd979"/>
+                <rect x="203" y="105" width="2" height="2" fill="#ffb13b"/>
+                <rect x="194" y="112" width="22" height="3" fill="#ffcf7a" opacity=".3"/>
+                <rect x="164" y="114" width="30" height="3" fill="#ffcf7a" opacity=".3"/>
+                <g fill="#ffffff">
+                  <rect x="14" y="58" width="2" height="2" opacity=".9"/>
+                  <rect x="36" y="44" width="2" height="2" opacity=".8"/>
+                  <rect x="52" y="66" width="2" height="2" opacity=".85"/>
+                  <rect x="74" y="52" width="2" height="2" opacity=".7"/>
+                  <rect x="92" y="62" width="2" height="2" opacity=".9"/>
+                  <rect x="112" y="48" width="2" height="2" opacity=".75"/>
+                  <rect x="132" y="58" width="2" height="2" opacity=".85"/>
+                  <rect x="146" y="66" width="2" height="2" opacity=".7"/>
+                  <rect x="160" y="52" width="2" height="2" opacity=".9"/>
+                  <rect x="186" y="56" width="2" height="2" opacity=".8"/>
+                  <rect x="204" y="46" width="2" height="2" opacity=".7"/>
+                  <rect x="24" y="70" width="2" height="2" opacity=".6"/>
+                  <rect x="64" y="78" width="2" height="2" opacity=".75"/>
+                  <rect x="100" y="76" width="2" height="2" opacity=".6"/>
+                  <rect x="138" y="80" width="2" height="2" opacity=".7"/>
+                  <rect x="178" y="72" width="2" height="2" opacity=".6"/>
+                  <rect x="40" y="86" width="2" height="2" opacity=".8"/>
+                  <rect x="82" y="90" width="2" height="2" opacity=".65"/>
+                  <rect x="120" y="96" width="2" height="2" opacity=".7"/>
+                  <rect x="156" y="96" width="2" height="2" opacity=".6"/>
+                </g>
+              </svg>
+            </span>
+            <svg class="book-cameo-holly" viewBox="0 0 64 26" shape-rendering="crispEdges">
+              <path d="M32 14 24 8 14 6 8 10 10 16 18 20 26 18Z" fill="#1f6b43"/>
+              <path d="M32 14 40 8 50 6 56 10 54 16 46 20 38 18Z" fill="#2a7d4f"/>
+              <path d="M30 13 16 10M34 13 48 10" stroke="#8fd1a6" stroke-width="1" opacity=".55"/>
+              <circle cx="25" cy="19" r="2.8" fill="#a91f26"/>
+              <circle cx="39" cy="19" r="2.8" fill="#d63a3c"/>
+              <circle cx="32" cy="16" r="3.2" fill="#c22b2e"/>
+              <rect x="31" y="15" width="1.5" height="1.5" fill="#ffd9d0"/>
+            </svg>
+            <svg class="book-cameo-bow" viewBox="0 0 72 30" shape-rendering="crispEdges">
+              <path d="M34 14 10 5 6 13 10 21 34 18Z" fill="#b3262c"/>
+              <path d="M38 14 62 5 66 13 62 21 38 18Z" fill="#c73036"/>
+              <path d="M28 18 22 28 28 27 32 20Z" fill="#8e1a20"/>
+              <path d="M44 18 50 28 44 27 40 20Z" fill="#8e1a20"/>
+              <path d="M12 8 30 15M60 8 42 15" stroke="#e3b963" stroke-width="1" opacity=".6"/>
+              <rect x="31" y="11" width="10" height="9" fill="#a81f26"/>
+              <rect x="32" y="12" width="3" height="2" fill="#e0645f"/>
             </svg>
           </span>
           <span class="book-title">Merry<br><em>Christmas</em></span>
+          <span class="book-title-rule" aria-hidden="true"><i></i></span>
           <span class="book-subtitle">极光圣诞 · 翻开这一页</span>
           <span class="book-open-hint">点击翻开</span>
+          </span>
+          <span class="book-cover-sheen" aria-hidden="true"></span>
+        </span>
+        <span class="book-cover-inside" aria-hidden="true">
+          <span class="book-inside-star">✦</span>
+          <span class="book-inside-kicker">THIS STORY BELONGS TO</span>
+          <strong id="bookInsideRecipient">你</strong>
+          <span class="book-inside-rule"></span>
+          <span class="book-inside-note">A LITTLE LIGHT FOR YOU</span>
+          <span class="book-inside-foot">25 · DEC · A LITTLE LIGHT</span>
         </span>
       </button>
+      <div class="book-motes" aria-hidden="true">
+        <i style="--x:12%;--y:53%;--delay:.25s;--dur:2.8s;--dx:-30px;--size:2px"></i>
+        <i style="--x:22%;--y:68%;--delay:.8s;--dur:2.3s;--dx:-14px;--size:1.5px"></i>
+        <i style="--x:29%;--y:42%;--delay:.1s;--dur:2.4s;--dx:-24px;--size:2.4px"></i>
+        <i style="--x:41%;--y:58%;--delay:1s;--dur:2.6s;--dx:-10px;--size:1.6px"></i>
+        <i style="--x:57%;--y:35%;--delay:.5s;--dur:2.7s;--dx:18px;--size:2px"></i>
+        <i style="--x:64%;--y:71%;--delay:1.2s;--dur:2.4s;--dx:8px;--size:1.4px"></i>
+        <i style="--x:72%;--y:49%;--delay:.15s;--dur:2.9s;--dx:22px;--size:2.2px"></i>
+        <i style="--x:81%;--y:61%;--delay:.9s;--dur:2.5s;--dx:26px;--size:1.7px"></i>
+        <i style="--x:89%;--y:38%;--delay:.4s;--dur:2.6s;--dx:12px;--size:2.3px"></i>
+        <i style="--x:92%;--y:72%;--delay:1.1s;--dur:2.2s;--dx:8px;--size:1.5px"></i>
+        <i style="--x:50%;--y:23%;--delay:.7s;--dur:2.8s;--dx:6px;--size:1.6px"></i>
+        <i style="--x:34%;--y:75%;--delay:1.35s;--dur:2.4s;--dx:-18px;--size:1.8px"></i>
+      </div>
+    </div>
+    <div class="book-progress" id="bookProgress" aria-live="polite">
+      <span id="bookProgressText">1 / 5</span>
+      <i id="bookProgressHint">点击翻页</i>
     </div>
   </div>
 
