@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>专属链接生成器 · 像素圣诞</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --red: #741f29;
+      --red-deep: #3d1118;
+      --gold: #e2b35c;
+      --gold-light: #ffe7ac;
+      --paper: #f2e4c4;
+      --ink: #351e1a;
+      --muted: rgba(255, 235, 202, 0.62);
+      --line: rgba(255, 222, 156, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 18px;
+      color: #fff3d6;
+      background:
+        radial-gradient(circle at 76% 10%, rgba(186, 78, 62, 0.22), transparent 31%),
+        radial-gradient(circle at 15% 84%, rgba(64, 107, 112, 0.16), transparent 30%),
+        #10090d;
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    main {
+      width: min(900px, 100%);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 10px 4px 28px;
+    }
+
+    .kicker {
+      color: var(--gold);
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+    }
+
+    h1 {
+      margin: 8px 0 10px;
+      color: var(--paper);
+      font-family: Georgia, "STSong", serif;
+      font-size: clamp(32px, 6vw, 60px);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    header p {
+      max-width: 600px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .panel {
+      padding: clamp(20px, 4vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(255, 226, 168, 0.06), transparent 34%),
+        rgba(54, 20, 25, 0.82);
+      box-shadow:
+        0 28px 90px rgba(0, 0, 0, 0.44),
+        inset 0 1px 0 rgba(255, 239, 200, 0.08);
+      backdrop-filter: blur(18px);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: rgba(255, 230, 187, 0.72);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 222, 156, 0.2);
+      border-radius: 12px;
+      outline: 0;
+      background: rgba(18, 8, 12, 0.58);
+      color: #fff2d5;
+      font: inherit;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    input {
+      padding: 13px 15px;
+    }
+
+    textarea {
+      min-height: 150px;
+      margin-top: 18px;
+      padding: 14px 15px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(255, 220, 140, 0.62);
+      box-shadow: 0 0 0 3px rgba(225, 174, 82, 0.09);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      min-height: 42px;
+      padding: 0 18px;
+      border: 1px solid rgba(255, 222, 156, 0.24);
+      border-radius: 999px;
+      background: rgba(255, 224, 163, 0.05);
+      color: #ffe6b2;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    button:hover {
+      border-color: rgba(255, 220, 140, 0.52);
+      background: rgba(255, 222, 156, 0.12);
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      border-color: rgba(255, 220, 140, 0.48);
+      background: linear-gradient(180deg, #8c2f35, #5b1b24);
+      color: #fff3d6;
+      box-shadow: 0 10px 28px rgba(60, 12, 18, 0.35);
+    }
+
+    .results {
+      display: grid;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .result {
+      display: grid;
+      grid-template-columns: minmax(100px, 0.34fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 12px 12px 16px;
+      border: 1px solid rgba(255, 224, 163, 0.14);
+      border-radius: 14px;
+      background: rgba(18, 8, 12, 0.42);
+    }
+
+    .name {
+      overflow: hidden;
+      color: var(--gold-light);
+      font-family: Georgia, "STSong", serif;
+      font-size: 17px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .result code {
+      overflow: hidden;
+      color: rgba(255, 235, 201, 0.64);
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 7px;
+    }
+
+    .result button,
+    .result a {
+      display: inline-grid;
+      min-height: 34px;
+      place-items: center;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 222, 156, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 224, 163, 0.04);
+      color: #ffe6b2;
+      font: 11px "Courier New", monospace;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .hint {
+      margin: 16px 0 0;
+      color: rgba(255, 235, 202, 0.42);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 222, 156, 0.3);
+      border-radius: 999px;
+      background: rgba(21, 8, 12, 0.92);
+      color: #ffe7b4;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 22px 12px;
+      }
+
+      .result {
+        grid-template-columns: 1fr;
+      }
+
+      .result-actions {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="kicker">RECIPIENT LINKS · 像素圣诞</span>
+      <h1>专属链接生成器</h1>
+      <p>同一个网页，根据链接里的名字自动显示不同称呼。每行填一个名字，就会生成对应链接；“通用版”会自动加入，称呼使用“你”。</p>
+    </header>
+
+    <section class="panel">
+      <label for="siteUrl">网页地址</label>
+      <input id="siteUrl" type="url" autocomplete="off">
+
+      <label for="names" style="margin-top: 20px">收件人名字，每行一个</label>
+      <textarea id="names" placeholder="小帅&#10;小美&#10;阿杰"></textarea>
+
+      <div class="actions">
+        <button class="primary" id="generateButton" type="button">生成全部链接</button>
+        <button id="copyAllButton" type="button">复制全部链接</button>
+      </div>
+
+      <p class="hint">页面会自动加上一个通用版。链接可以直接发到微信、QQ 或短信里；收件人照片仍只保存在他们自己的手机浏览器中。</p>
+      <div class="results" id="results" aria-live="polite"></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DEFAULT_SITE = "https://michael777hsh.github.io/pixel-christmas-storybook/";
+      const GENERIC_NAME = "你";
+      const siteInput = document.getElementById("siteUrl");
+      const namesInput = document.getElementById("names");
+      const results = document.getElementById("results");
+      const generateButton = document.getElementById("generateButton");
+      const copyAllButton = document.getElementById("copyAllButton");
+      const toast = document.getElementById("toast");
+      let toastTimer = 0;
+      let currentLinks = [];
+
+      const isHosted = location.protocol === "http:" || location.protocol === "https:";
+      siteInput.value = isHosted ? new URL("./", location.href).href : DEFAULT_SITE;
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 1800);
+      }
+
+      function cleanName(value) {
+        return String(value || "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 20);
+      }
+
+      function normalizeSiteUrl(value) {
+        const url = new URL(value.trim());
+        url.hash = "";
+        url.search = "";
+        if (/\/(index|极光圣诞[^/]*)\.html$/i.test(url.pathname)) {
+          url.pathname = url.pathname.replace(/[^/]+$/, "");
+        }
+        if (!url.pathname.endsWith("/")) url.pathname += "/";
+        return url.href;
+      }
+
+      function buildLink(base, name) {
+        const url = new URL(base);
+        url.searchParams.set("to", name);
+        return url.href;
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.append(textarea);
+          textarea.select();
+          const copied = document.execCommand("copy");
+          textarea.remove();
+          return copied;
+        }
+      }
+
+      function generate() {
+        let base;
+        try {
+          base = normalizeSiteUrl(siteInput.value);
+        } catch {
+          showToast("网页地址格式不正确");
+          return;
+        }
+
+        const names = [];
+        for (const line of namesInput.value.split(/\r?\n/)) {
+          const name = cleanName(line);
+          if (name && !names.includes(name)) names.push(name);
+        }
+        if (!names.includes(GENERIC_NAME)) names.unshift(GENERIC_NAME);
+
+        currentLinks = names.map((name) => ({
+          name,
+          label: name === GENERIC_NAME ? "通用版" : name,
+          url: buildLink(base, name),
+        }));
+        results.replaceChildren();
+
+        for (const item of currentLinks) {
+          const row = document.createElement("article");
+          row.className = "result";
+
+          const name = document.createElement("div");
+          name.className = "name";
+          name.textContent = item.label;
+
+          const code = document.createElement("code");
+          code.textContent = item.url;
+
+          const actions = document.createElement("div");
+          actions.className = "result-actions";
+
+          const copy = document.createElement("button");
+          copy.type = "button";
+          copy.textContent = "复制";
+          copy.addEventListener("click", async () => {
+            showToast((await copyText(item.url)) ? `${item.label}链接已复制` : "复制失败，请手动复制");
+          });
+
+          const open = document.createElement("a");
+          open.href = item.url;
+          open.target = "_blank";
+          open.rel = "noopener";
+          open.textContent = "打开";
+
+          actions.append(copy, open);
+          row.append(name, code, actions);
+          results.append(row);
+        }
+        showToast(`已生成 ${currentLinks.length} 条链接`);
+      }
+
+      generateButton.addEventListener("click", generate);
+      copyAllButton.addEventListener("click", async () => {
+        if (!currentLinks.length) generate();
+        const text = currentLinks.map((item) => `${item.label}：${item.url}`).join("\n");
+        showToast((await copyText(text)) ? "全部链接已复制" : "复制失败，请逐条复制");
+      });
+      siteInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") generate();
+      });
+      generate();
+    })();
+  </script>
+</body>
+</html>
