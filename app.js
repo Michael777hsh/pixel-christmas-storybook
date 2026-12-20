@@ -1,6 +1,10 @@
 (() => {
   "use strict";
 
+  if (/MicroMessenger/i.test(navigator.userAgent)) {
+    document.documentElement.classList.add("is-wechat");
+  }
+
   const canvas = document.getElementById("scene");
   const ctx = canvas.getContext("2d", { alpha: false });
   const stage = document.getElementById("stage");
