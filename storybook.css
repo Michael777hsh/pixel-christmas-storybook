@@ -939,6 +939,22 @@ html.is-wechat .book-leaf.is-turned.is-settled .book-leaf-face--back > * {
   margin-top: 0.7em;
 }
 
+.book-letter--ending .book-letter-signature {
+  display: block;
+  width: 100%;
+  margin-top: 0.22em !important;
+  padding-right: 0.25em;
+  color: #7d2927;
+  font-family: "Baskerville", "Didot", "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  font-size: 1.25em;
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "ital" 1;
+  letter-spacing: 0.055em;
+  line-height: 1.25;
+  text-align: right;
+}
+
 .book-letter-name {
   color: #8a2b2a;
 }
