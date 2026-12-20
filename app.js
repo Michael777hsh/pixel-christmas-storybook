@@ -173,6 +173,8 @@
     photo: null,
     photos: [],
     activePhotoId: null,
+    burstPhotoIndex: -1,
+    burstPhotoSequenceStarted: false,
     toastTimer: 0,
     frameTime: 0,
     autoFireworkAt: 0,
@@ -3236,6 +3238,31 @@
     if (burstOriginalImage) burstOriginalImage.removeAttribute("src");
   }
 
+  function resetBurstPhotoSequence() {
+    state.burstPhotoIndex = -1;
+    state.burstPhotoSequenceStarted = false;
+  }
+
+  function advanceBurstPhoto() {
+    if (!state.photos.length) return null;
+    if (!state.burstPhotoSequenceStarted) {
+      const selectedIndex = state.photos.findIndex(
+        (photo) => photo.id === state.activePhotoId,
+      );
+      state.burstPhotoIndex = selectedIndex >= 0 ? selectedIndex : 0;
+      state.burstPhotoSequenceStarted = true;
+    } else {
+      state.burstPhotoIndex =
+        (state.burstPhotoIndex + 1 + state.photos.length) % state.photos.length;
+    }
+
+    const record = state.photos[state.burstPhotoIndex];
+    state.activePhotoId = record.id;
+    updatePhotoIdentity();
+    renderAlbum();
+    return record;
+  }
+
   function showBurstOriginalPhoto(metrics) {
     if (!burstOriginalPhoto || !burstOriginalImage) return;
     const record = activePhotoRecord();
@@ -3278,6 +3305,7 @@
       document.body.classList.remove("is-bursting");
     }, 3980);
     const metrics = treeScreenMetrics();
+    advanceBurstPhoto();
     showBurstOriginalPhoto(metrics);
     const centerX = metrics.baseX;
     const centerY = metrics.baseY - metrics.height * 0.48;
@@ -3773,6 +3801,7 @@
         URL.revokeObjectURL(photo.url);
         state.photos = state.photos.filter((entry) => entry.id !== photo.id);
         await deletePhotoRecord(photo.id);
+        resetBurstPhotoSequence();
         if (state.activePhotoId === photo.id) {
           state.activePhotoId = state.photos[0]?.id || null;
         }
@@ -3783,6 +3812,7 @@
       item.append(remove);
 
       const activate = () => {
+        resetBurstPhotoSequence();
         state.activePhotoId = photo.id;
         updatePhotoIdentity();
         renderAlbum();
@@ -3822,6 +3852,7 @@
       .slice(0, available);
     const oversized = accepted.filter((file) => file.size > 20 * 1024 * 1024);
     const valid = accepted.filter((file) => file.size <= 20 * 1024 * 1024);
+    const firstNewIndex = state.photos.length;
 
     for (const file of valid) {
       try {
@@ -3851,6 +3882,11 @@
       }
     }
 
+    if (valid.length) {
+      resetBurstPhotoSequence();
+      state.activePhotoId =
+        state.photos[firstNewIndex]?.id || state.photos[0]?.id || null;
+    }
     updatePhotoIdentity();
     renderAlbum();
     if (valid.length) {
@@ -3872,7 +3908,9 @@
   }
 
   async function restoreStoredPhotos() {
-    const records = await readStoredPhotos();
+    const records = (await readStoredPhotos()).sort(
+      (a, b) => (a.createdAt || 0) - (b.createdAt || 0),
+    );
     for (const record of records.slice(0, MAX_PHOTOS)) {
       try {
         const url = URL.createObjectURL(record.blob);
@@ -3882,8 +3920,8 @@
         // Skip records that the browser can no longer decode.
       }
     }
-    state.activePhotoId =
-      state.photos[state.photos.length - 1]?.id || null;
+    resetBurstPhotoSequence();
+    state.activePhotoId = state.photos[0]?.id || null;
     updatePhotoIdentity();
     renderAlbum();
   }
@@ -4321,6 +4359,17 @@
     if (event.target === albumOverlay) closeAlbum();
   });
   closeSpotlightButton.addEventListener("click", closePhotoSpotlight);
+  if (burstOriginalPhoto) {
+    burstOriginalPhoto.addEventListener("click", (event) => {
+      event.stopPropagation();
+      triggerTreeBurst();
+    });
+    burstOriginalPhoto.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      triggerTreeBurst();
+    });
+  }
   spotlightPrev.addEventListener("click", () => stepPhotoSpotlight(-1));
   spotlightNext.addEventListener("click", () => stepPhotoSpotlight(1));
   spotlightBackdrop.addEventListener("click", closePhotoSpotlight);

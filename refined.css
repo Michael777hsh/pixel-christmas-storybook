@@ -1126,7 +1126,8 @@ body.is-bursting .photo-ornament {
     0 30px 100px rgba(0, 0, 0, 0.66),
     0 0 74px rgba(255, 218, 150, 0.16);
   opacity: 0;
-  pointer-events: none;
+  cursor: pointer;
+  pointer-events: auto;
   transform: translate(-50%, -48%) scale(0.46) rotate(-4deg);
   transition:
     opacity 360ms ease,

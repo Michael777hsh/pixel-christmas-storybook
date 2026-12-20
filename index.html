@@ -7,8 +7,8 @@
   <title>像素圣诞 · 互动故事书</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff9dcc' d='M32 3l5.2 22.1L60 32l-22.8 6.9L32 61l-5.2-22.1L4 32l22.8-6.9z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./refined.css?v=20261220-9">
-  <link rel="stylesheet" href="./storybook.css?v=20261220-9">
+  <link rel="stylesheet" href="./refined.css?v=20261220-10">
+  <link rel="stylesheet" href="./storybook.css?v=20261220-10">
 </head>
 <body data-mode="snow">
   <canvas id="scene" aria-label="可旋转、可切换效果的粒子圣诞树"></canvas>
@@ -156,7 +156,7 @@
       <span>点击画面，星光爆开</span>
     </div>
 
-    <figure class="burst-original-photo" id="burstOriginalPhoto" hidden aria-live="polite">
+    <figure class="burst-original-photo" id="burstOriginalPhoto" role="button" tabindex="0" aria-label="查看下一张照片" hidden>
       <img id="burstOriginalImage" alt="原图照片">
     </figure>
 
@@ -612,6 +612,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261220-9"></script>
+  <script src="./app.js?v=20261220-10"></script>
 </body>
 </html>
