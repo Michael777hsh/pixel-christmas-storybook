@@ -3564,7 +3564,7 @@ html.is-wechat .book-leaf.is-turned.is-settled .book-leaf-face--back > * {
   flex: 1;
   flex-direction: column;
   justify-content: center;
-  color: #4b2d1c;
+  color: rgba(86, 54, 28, 0.68);
   font-family: var(--serif);
   font-size: clamp(12px, 1.5vw, 21px);
   letter-spacing: 0.07em;
@@ -3699,7 +3699,7 @@ html.is-wechat .book-leaf.is-turned.is-settled .book-leaf-face--back > * {
   position: relative;
   z-index: 1;
   margin-top: 2.8%;
-  color: rgba(86, 54, 28, 0.56);
+  color: rgba(86, 54, 28, 0.68);
   font-family: var(--serif);
   font-size: clamp(7px, 0.78vw, 11px);
   letter-spacing: 0.09em;
@@ -4929,6 +4929,35 @@ body[data-mode="memory"] .vignette {
 
   .storybook-overlay .book-motes i {
     opacity: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Keep the last-page heading and its small label in separate rows. The
+     letter copy is condensed just enough to fit above the "enter" button. */
+  .book-leaf[data-leaf="3"] .book-leaf-face--front .book-leaf-kicker {
+    top: 6%;
+    font-size: 8px;
+  }
+
+  .book-leaf[data-leaf="3"] .book-letter--ending {
+    justify-content: flex-start;
+    padding-top: 11%;
+  }
+
+  .book-leaf[data-leaf="3"] .book-letter--ending .book-leaf-note {
+    font-size: 9px;
+    letter-spacing: 0.035em;
+    line-height: 1.45;
+  }
+
+  .book-leaf[data-leaf="3"] .book-leaf-note p + p {
+    margin-top: 0.24em;
+  }
+
+  .book-leaf[data-leaf="3"] .book-enter {
+    margin-top: 4%;
+    padding: 4px 12px;
   }
 }
 
